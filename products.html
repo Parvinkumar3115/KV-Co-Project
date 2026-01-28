@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Products | KV & CO</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+         /* Prevent horizontal scroll on small screens */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .hamburger .bar {
+      width: 100%;
+      height: 3px;
+      background-color: #333;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .hamburger.active .bar:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.4);
+      display: none;
+      z-index: 999;
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background-color: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: right 0.3s ease;
+        z-index: 1000;
+      }
+
+      .navbar.active {
+        right: 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">KV & CO</div>
+    <nav class="navbar">
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Our Products</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="hamburger">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </header>
+
+  <!-- Overlay -->
+  <div class="overlay"></div>
+
+  <section class="products-section">
+    <h2 style="color: red;">Our Products</h2>
+    <div class="product-grid">
+      
+      <div class="card fade-in">
+        <img src="images/image.png" alt="Centering Sheet">
+        <p style="text-transform: uppercase;">Scaffolding</p>
+        <a href="scaffolding.html" class="details-btn">View Details</a>
+      </div>
+      <div class="card fade-in">
+        <img src="images/centering-sheet.png" alt="Centering Sheet">
+        <p style="text-transform: uppercase;">Centering Sheet</p>
+        <a href="centering_sheet.html" class="details-btn">View Details</a>
+      </div>
+      <div class="card fade-in">
+        <img src="images/column.png" alt="Column Box">
+        <p style="text-transform: uppercase;">Column Box</p>
+        <a href="column_box.html" class="details-btn">View Details</a>
+      </div>
+      <div class="card fade-in">
+        <img src="images/beem.png" alt="Bheem Sheet">
+        <p style="text-transform: uppercase;">Bheem Sheet</p>
+        <a href="bheem_sheet.html" class="details-btn">View Details</a>
+      </div>
+      <div class="card fade-in">
+        <img src="images/savuku maram.png" alt="Savuku Puttu">
+        <p style="text-transform: uppercase;">Savuku Puttu</p>
+        <a href="savuku_maram.html" class="details-btn">View Details</a>
+      </div>
+      <div class="card fade-in">
+        <img src="images/breaker_machine.png" alt="Breaker Machine">
+        <p style="text-transform: uppercase;">Breaker Machine</p>
+        <a href="breaker_machine.html" class="details-btn">View Details</a>
+      </div>
+      <div class="card fade-in">
+        <img src="images/drilling mac.png" alt="Drilling Machine">
+        <p style="text-transform: uppercase;">Drilling Machine</p>
+        <a href="drilling_machine.html" class="details-btn">View Details</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 <strong>KV & CO</strong> – All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Simple scroll animation
+    const faders = document.querySelectorAll('.fade-in');
+    const options = {
+      threshold: 0.2
+    };
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('appear');
+        observer.unobserve(entry.target);
+      });
+    }, options);
+
+    faders.forEach(el => appearOnScroll.observe(el));
+
+    // Hamburger Menu Toggle
+    document.addEventListener('DOMContentLoaded', function () {
+      const hamburger = document.querySelector('.hamburger');
+      const navbar = document.querySelector('.navbar');
+      const overlay = document.querySelector('.overlay');
+
+      hamburger.addEventListener('click', function () {
+        hamburger.classList.toggle('active');
+        navbar.classList.toggle('active');
+        overlay.classList.toggle('active');
+      });
+
+      overlay.addEventListener('click', function () {
+        hamburger.classList.remove('active');
+        navbar.classList.remove('active');
+        overlay.classList.remove('active');
+      });
+
+      const navLinks = document.querySelectorAll('.navbar a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function () {
+          hamburger.classList.remove('active');
+          navbar.classList.remove('active');
+          overlay.classList.remove('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KV & CO - Construction Rentals</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+        /* Prevent horizontal scroll on small screens */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+
+    /* Hamburger Styles */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .hamburger .bar {
+      width: 100%;
+      height: 3px;
+      background-color: #333;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .hamburger.active .bar:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.4);
+      display: none;
+      z-index: 999;
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    /* Responsive Navbar */
+    @media (max-width: 768px) {
+      .navbar {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background-color: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        transition: right 0.3s ease;
+        z-index: 1000;
+      }
+
+      .navbar.active {
+        right: 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <header class="header">
+    <div class="logo">KV & CO</div>
+    <nav class="navbar">
+      <a href="index.html" class="active">Home</a>
+      <a href="products.html">Our Products</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="hamburger">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </header>
+
+  <!-- Overlay -->
+  <div class="overlay"></div>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-text animate fade-in">
+      <!-- <h1><span class="highlight">Experts</span> in Scaffolding & Centering</h1> -->
+      <h1><span style="text-transform: uppercase; color: red;">KV </span> Experts in Scaffolding & Centering</h1>
+      <p>Your trusted rental partner for all construction tools in Coimbatore</p>
+      <a href="products.html" class="btn">View Products</a>
+    </div>
+    <div class="hero-img animate float">
+      <img src="/images/banner.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450">
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about animate fade-up">
+    <h2>Welcome to <span class="highlight">KV & CO</span></h2>
+    <p style="text-transform: uppercase; letter-spacing: 1.5px; word-spacing: 2px; line-height: 38px;">
+      <strong>Location:</strong> Sree Ranga Nagar, Palaya Pudur Road,<br> Periyanaicken Palayam, Coimbatore - 641020
+    </p>
+    <p style="text-align: center; letter-spacing: 2px; word-spacing: 2px;">
+      We rent out strong scaffolding pipes, steel centering sheets, column boxes, Bheem sheets, Savuku puttu, and machines for drilling and breaking. All our products are well-maintained and ready for your site!
+    </p>
+  </section>
+
+  <!-- Owner Contact Card -->
+  <section class="owner-card animate fade-in">
+    <h3>Get in Touch</h3>
+    <div class="card3D">
+      <h4 style="color: red;">P. Kannan</h4>
+      <p>📞 <a href="tel:+919976443801" style="font-weight: bolder;">+91 99764 43801</a></p>
+      <p style="font-size: 12pt; text-align: center;">
+        Call us for quick help and expert advice. We're happy to support your project.
+      </p>
+    </div>
+  </section>
+
+  <!-- Call to Action Section -->
+  <section class="cta-banner animate fade-up">
+    <h2>Ready to Start Your Project?</h2>
+    <p>Contact us today for the best rental solutions!</p>
+    <a href="contact.html" class="btn">Contact Us</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 <strong>KV & CO</strong> – All Rights Reserved.</p>
+  </footer>
+
+  <!-- Hamburger Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const hamburger = document.querySelector('.hamburger');
+      const navbar = document.querySelector('.navbar');
+      const overlay = document.querySelector('.overlay');
+
+      hamburger.addEventListener('click', function () {
+        hamburger.classList.toggle('active');
+        navbar.classList.toggle('active');
+        overlay.classList.toggle('active');
+      });
+
+      overlay.addEventListener('click', function () {
+        hamburger.classList.remove('active');
+        navbar.classList.remove('active');
+        overlay.classList.remove('active');
+      });
+
+      const navLinks = document.querySelectorAll('.navbar a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function () {
+          hamburger.classList.remove('active');
+          navbar.classList.remove('active');
+          overlay.classList.remove('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
